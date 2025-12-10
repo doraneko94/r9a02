@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.3" xs:noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+  <vendor>Renesas Electronics Corporation</vendor>
+  <vendorID>Renesas</vendorID>
+  <name>R9A02G021</name>
+  <series>R9A02</series>
+  <version>0.1.0</version>
+  <description>RISC-V based Microcontroller R9A02 group</description>
+
+  <cpu>
+    <name>RV32IMACB</name>
+    <revision>1.0</revision>
+    <endian>little</endian>
+    <mpuPresent>false</mpuPresent>
+    <fpuPresent>false</fpuPresent>
+    <vtorPresent>false</vtorPresent>
+    <nvicPrioBits>8</nvicPrioBits>
+    <vendorSystickConfig>false</vendorSystickConfig>
+    <deviceNumInterrupts>64</deviceNumInterrupts>
+  </cpu>
+  <headerSystemFilename>system_R9A02G021</headerSystemFilename>
+  <headerDefinitionsPrefix>R_</headerDefinitionsPrefix>
+  <addressUnitBits>8</addressUnitBits>
+  <width>32</width>
+  <size>32</size>
+  <access>read-write</access>
+  <resetValue>0</resetValue>
+  <resetMask>0xffffffff</resetMask>
+
+  <peripherals>
+    <peripheral>
+      <name>OCDREG</name>
+      <description>On-Chip Debug Register</description>
+      <baseAddress>0x00000000</baseAddress>
+      <addressBlock>
+        <offset>0x0400</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>MCUCTRL</name>
+          <description>MCU Control Register</description>
+          <addressOffset>0x0400</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>DBIRQ</name>
+              <description>Debug Interrupt Request</description>
+              <lsb>8</lsb>
+              <msb>8</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Do not request a debug interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Request a debug interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>CPU_AUX</name>
+      <description>CPU Auxiliary Register</description>
+      <baseAddress>0x4001A000</baseAddress>
+      <addressBlock>
+        <offset>0x000</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0x100</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0x200</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>MACTCR</name>
+          <description>Machine Timer Control Register</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>ENABLE</name>
+              <description>Machine Timer Clock Enabled</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Do not provide a clock to the machine timer</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Provide a clock to the machine timer</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>CLOCKSOURCE</name>
+              <description>Machine Timer Clock Source Select</description>
+              <lsb>1</lsb>
+              <msb>1</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Machine timer clock</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>CPU clock</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SWRCR</name>
+          <description>Software Reset Control Register</description>
+          <addressOffset>0x100</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>SYSRESETREQ</name>
+              <description>System Reset Request</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Do not request system reset</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Request system reset</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>NMIADDR</name>
+          <description>Non Maskable Interrupt Handler Address Register</description>
+          <addressOffset>0x200</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>n_a</name>
+              <description>NMI Handler Address</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>DBGREG</name>
+      <description>Debug Control Register</description>
+      <baseAddress>0x4001B000</baseAddress>
+      <addressBlock>
+        <offset>0x000</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0x010</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>DBGSTR</name>
+          <description>Debug Status Register</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>DMACTIVE</name>
+              <description>Debug enabled status from the debug module</description>
+              <lsb>28</lsb>
+              <msb>28</msb>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DBGSTOPCR</name>
+          <description>Debug Stop Control Register</description>
+          <addressOffset>0x010</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000003</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>DBGSTOP_IWDT</name>
+              <description>Mask for IWDT reset / interrupt in OCD RUN mode</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>IWDT reset / interrupt enabled</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask IWDT reset / interrupt and stops IWDT counting</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_WDT</name>
+              <description>Mask for WDT reset / interrupt in OCD RUN mode</description>
+              <lsb>1</lsb>
+              <msb>1</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>WDT reset / interrupt enabled</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask WDT reset / interrupt and stops WDT counting</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_TIM</name>
+              <description>Control bits for the operation of the RTC and TAU in OCD break mode</description>
+              <lsb>14</lsb>
+              <msb>14</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Continue RTC and TAU operation</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Stop RTC and TAU operation</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_SIR</name>
+              <description>Control bits for the operation of the SAU and IICA in OCD break mode</description>
+              <lsb>15</lsb>
+              <msb>15</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Continue SAU and IICA operation</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Stop SAU and IICA operation</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_LVD0</name>
+              <description>Mask Bit for LVD0 Reset</description>
+              <lsb>16</lsb>
+              <msb>16</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable LVD0 reset</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask LVD0 reset</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_LVD1</name>
+              <description>Mask Bit for LVD1 Reset / Interrupt</description>
+              <lsb>17</lsb>
+              <msb>17</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable LVD1 reset / interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask LVD1 reset / interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_LVD2</name>
+              <description>Mask Bit for LVD2 Reset / Interrupt</description>
+              <lsb>18</lsb>
+              <msb>18</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable LVD2 reset / interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask LVD2 reset / interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_RPER</name>
+              <description>Mask Bit for SRAM Parity Error Reset / Interrupt</description>
+              <lsb>24</lsb>
+              <msb>24</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable SRAM parity error reset / interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask SRAM parity error reset / interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>DBGSTOP_RECCR</name>
+              <description>Mask Bit for SRAM ECC Error Reset / Interrupt</description>
+              <lsb>25</lsb>
+              <msb>25</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable SRAM ECC error reset / interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Mask SRAM ECC error reset / interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>NMIADDR</name>
+          <description>Non Maskable Interrupt Handler Address Register</description>
+          <addressOffset>0x200</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>n_a</name>
+              <description>NMI Handler Address</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>SYSC</name>
+      <description>System Control</description>
+      <baseAddress>0x4001E000</baseAddress>
+      <addressBlock>
+        <offset>0x020</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>SCKDIVCR</name>
+          <description>System Clock Division Control Register</description>
+          <addressOffset>0x020</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x04000404</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>PCKB</name>
+              <description>Peripheral Module Clock B (PCLKD) Select</description>
+              <lsb>8</lsb>
+              <msb>10</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>000</name>
+                  <description>x 1/1</description>
+                  <value>#000</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>001</name>
+                  <description>x 1/2</description>
+                  <value>#001</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>010</name>
+                  <description>x 1/4</description>
+                  <value>#010</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>011</name>
+                  <description>x 1/8</description>
+                  <value>#011</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>100</name>
+                  <description>x 1/16</description>
+                  <value>#100</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>101</name>
+                  <description>x 1/32</description>
+                  <value>#101</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>110</name>
+                  <description>x 1/64</description>
+                  <value>#110</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Others</name>
+                  <description>Setting prohibited.</description>
+                  <isDefault>true</isDefault>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>ICK</name>
+              <description>System Clock (ICLK) Select</description>
+              <lsb>24</lsb>
+              <msb>26</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>000</name>
+                  <description>x 1/1</description>
+                  <value>#000</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>001</name>
+                  <description>x 1/2</description>
+                  <value>#001</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>010</name>
+                  <description>x 1/4</description>
+                  <value>#010</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>011</name>
+                  <description>x 1/8</description>
+                  <value>#011</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>100</name>
+                  <description>x 1/16</description>
+                  <value>#100</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>101</name>
+                  <description>x 1/32</description>
+                  <value>#101</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>110</name>
+                  <description>x 1/64</description>
+                  <value>#110</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Others</name>
+                  <description>Setting prohibited.</description>
+                  <isDefault>true</isDefault>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>CLIC</name>
+      <description>Core-Local Interrupt Controller</description>
+      <baseAddress>0xE2000000</baseAddress>
+      <addressBlock>
+        <offset>0x0000</offset>
+        <size>1</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0x0004</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0x1000</offset>
+        <size>204</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>cliccfg</name>
+          <description>CLIC Configuration Register</description>
+          <addressOffset>0x0000</addressOffset>
+          <size>8</size>
+          <access>read-write</access>
+          <resetValue>0x01</resetValue>
+          <resetMask>0xff</resetMask>
+          <fields>
+            <field>
+              <name>nvbits</name>
+              <description></description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>nlbits</name>
+              <description></description>
+              <lsb>1</lsb>
+              <msb>4</msb>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>nmbits</name>
+              <description></description>
+              <lsb>5</lsb>
+              <msb>6</msb>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>51</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0-50</dimIndex>
+          <name>clicintip%s</name>
+          <description>CLIC Interrupt Pending Register %s</description>
+          <addressOffset>0x1000</addressOffset>
+          <size>8</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xff</resetMask>
+          <fields>
+            <field>
+              <name>ip</name>
+              <description>Indicates Waiting for Interrupt</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>No interrupt pending</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Interrupt pending</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>51</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0-50</dimIndex>
+          <name>clicintie%s</name>
+          <description>CLIC Interrupt Enable Register %s</description>
+          <addressOffset>0x1001</addressOffset>
+          <size>8</size>
+          <access>read-write</access>
+          <resetValue>0x00</resetValue>
+          <resetMask>0xff</resetMask>
+          <fields>
+            <field>
+              <name>ie</name>
+              <description>Indicates Interrupt Permission</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Enable interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Disable interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>51</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0-50</dimIndex>
+          <name>clicintattr%s</name>
+          <description>CLIC Interrupt Attributes Register %s</description>
+          <addressOffset>0x1002</addressOffset>
+          <size>8</size>
+          <access>read-write</access>
+          <resetValue>0x62</resetValue>
+          <resetMask>0xff</resetMask>
+          <fields>
+            <field>
+              <name>shv</name>
+              <description>Selective Hardware Vectoring</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Non-vectorized mode</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Vectorized mode</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>trig</name>
+              <description></description>
+              <lsb>1</lsb>
+              <msb>2</msb>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>mode</name>
+              <description></description>
+              <lsb>6</lsb>
+              <msb>7</msb>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>51</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0-50</dimIndex>
+          <name>clicintctl%s</name>
+          <description>CLIC Interrupt Input Control Register %s</description>
+          <addressOffset>0x1003</addressOffset>
+          <size>8</size>
+          <access>read-write</access>
+          <resetValue>0x0f</resetValue>
+          <resetMask>0xff</resetMask>
+          <fields>
+            <field>
+              <name>lvl_prio</name>
+              <description>The interrupt level and priority of the associated interrupt</description>
+              <lsb>4</lsb>
+              <msb>7</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>IMT</name>
+      <description>Machine Timer</description>
+      <baseAddress>0xE6000000</baseAddress>
+      <addressBlock>
+        <offset>0x000</offset>
+        <size>16</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <addressBlock>
+        <offset>0xFFC</offset>
+        <size>4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>mtime_lo</name>
+          <description>Machine timer register counter lower</description>
+          <addressOffset>0x000</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>mtime_lo</name>
+              <description>The lower 32 bits of the 64-bit counter</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>mtime_hi</name>
+          <description>Machine timer register counter higher</description>
+          <addressOffset>0x004</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>mtime_hi</name>
+              <description>The higher 32 bits of the 64-bit counter</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>mtimecmp_lo</name>
+          <description>Machine timer comperater register lower</description>
+          <addressOffset>0x008</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>mtimecmp_lo</name>
+              <description>The lower 32 bits of the 64-bit counter</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>mtimecmp_hi</name>
+          <description>Machine timer comperater register higher</description>
+          <addressOffset>0x00c</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>mtimecmp_hi</name>
+              <description>The higher 32 bits of the 64-bit counter</description>
+              <lsb>0</lsb>
+              <msb>31</msb>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>msip</name>
+          <description>Software interrupt trigger register</description>
+          <addressOffset>0xffc</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xffffffff</resetMask>
+          <fields>
+            <field>
+              <name>MSIP</name>
+              <description>Machine Software Interrupt Trigger</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <access>read-write</access>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>0</name>
+                  <description>Trigger machine software interrupt</description>
+                  <value>#0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>1</name>
+                  <description>Clear machine software interrupt</description>
+                  <value>#1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>
